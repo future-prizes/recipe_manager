@@ -168,7 +168,7 @@ def edit_recipe(recipe):
     else:
         print("part not in recipe ")
 
-    print(recipe, "edited & saved")
+    print(fetched["name"], "edited & saved")
 
 def edit_uploader(fetched, recipe, filename=None):
     dumped = json.dumps(fetched, indent=4)
