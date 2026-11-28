@@ -74,20 +74,24 @@ def create_recipe():
     ingredients_list = []
     method = []
     
-    new_recipe = input("New recipe's name: ")
+    new_recipe = input("New recipe's name: ").strip().lower().replace(" ", "_")
     new_recipe_type = input("Type of the recipe: ")
     new_recipe_style = input("Style of the recipe: ")
 
     finished_i = add_ingredients(ingredients_list)
     finished_m = add_method(method)
+
+    rating = input("Choose a rating out of 5 (optional): ")
     
     recipe = {
         "name":new_recipe, 
         "type":new_recipe_type,
         "style":new_recipe_style,
         "ingredients":finished_i,
-        "method":finished_m
+        "method":finished_m,
+        "rating": rating if rating else None
         }
+    
     
     recipe_dump = json.dumps(recipe, indent=4)
 
@@ -137,8 +141,9 @@ def edit_recipe(recipe):
         edit_uploader(fetched, recipe)
     elif part == "name":
         new_name = input("Enter the new name ")
+        new_filename = new_name.strip().lower().replace(" ", "_")
         fetched["name"] = new_name
-        edit_uploader(fetched, recipe)
+        edit_uploader(fetched, recipe, new_filename)
     elif part =="style":
         new_style = input("Enter the new style ")
         fetched["style"] = new_style
@@ -165,9 +170,12 @@ def edit_recipe(recipe):
 
     print(recipe, "edited & saved")
 
-def edit_uploader(fetched, recipe):
+def edit_uploader(fetched, recipe, filename=None):
     dumped = json.dumps(fetched, indent=4)
-    with open(f"recipes\\{recipe}.txt", "w") as edit_recipe:
+    if filename:
+        os.rename(f"recipes\\{recipe}.txt", f"recipes\\{filename}.txt")
+    
+    with open(f"recipes\\{filename if filename else recipe}.txt", "w") as edit_recipe:
         edit_recipe.write(dumped)
 
 def exit():
@@ -213,7 +221,7 @@ def main_menu():
         exit()
 
     elif choice ==2:
-        all_recipes = get_all_recipes()
+        all_recipes= get_all_recipes()
         search_string = input("Enter a term to search for: ").strip().lower()
         while len(search_string) <3:
             print("Enter at least 3 characters: ")
@@ -223,6 +231,7 @@ def main_menu():
         
         if len(matches) ==0:
             print("No matches found", "\n")
+            exit()
         else:
             print("Found matching recipes:", "\n")
             for m in matches:
