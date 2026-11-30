@@ -1,18 +1,58 @@
 {
-    "name": "Thai Green Curry",
+    "name": "brown bread",
     "type": "Main",
     "style": "Thai",
     "ingredients": [
-        { "item": "chicken thighs, sliced", "quantity": 500, "unit": "g" },
-        { "item": "thai green curry paste", "quantity": 3, "unit": "tbsp" },
-        { "item": "coconut milk", "quantity": 400, "unit": "ml" },
-        { "item": "chicken stock", "quantity": 150, "unit": "ml" },
-        { "item": "fish sauce", "quantity": 2, "unit": "tbsp" },
-        { "item": "palm sugar", "quantity": 1, "unit": "tbsp" },
-        { "item": "green beans, trimmed", "quantity": 100, "unit": "g" },
-        { "item": "thai aubergines, quartered", "quantity": 6, "unit": "" },
-        { "item": "thai basil leaves", "quantity": 15, "unit": "" },
-        { "item": "lime juice", "quantity": 1, "unit": "tbsp" }
+        {
+            "item": "chicken thighs, sliced",
+            "quantity": 500,
+            "unit": "g"
+        },
+        {
+            "item": "thai green curry paste",
+            "quantity": 3,
+            "unit": "tbsp"
+        },
+        {
+            "item": "coconut milk",
+            "quantity": 400,
+            "unit": "ml"
+        },
+        {
+            "item": "chicken stock",
+            "quantity": 150,
+            "unit": "ml"
+        },
+        {
+            "item": "fish sauce",
+            "quantity": 2,
+            "unit": "tbsp"
+        },
+        {
+            "item": "palm sugar",
+            "quantity": 1,
+            "unit": "tbsp"
+        },
+        {
+            "item": "green beans, trimmed",
+            "quantity": 100,
+            "unit": "g"
+        },
+        {
+            "item": "thai aubergines, quartered",
+            "quantity": 6,
+            "unit": ""
+        },
+        {
+            "item": "thai basil leaves",
+            "quantity": 15,
+            "unit": ""
+        },
+        {
+            "item": "lime juice",
+            "quantity": 1,
+            "unit": "tbsp"
+        }
     ],
     "method": [
         "Fry the curry paste in a wok for 1-2 minutes until fragrant.",

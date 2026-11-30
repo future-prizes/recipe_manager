@@ -81,7 +81,10 @@ def create_recipe():
     finished_i = add_ingredients(ingredients_list)
     finished_m = add_method(method)
 
-    rating = input("Choose a rating out of 5 (optional): ")
+    while True:
+        rating = input("Choose a rating out of 5 ")
+        if rating in ("1","2","3","4","5"):
+            break
     
     recipe = {
         "name":new_recipe, 
@@ -123,6 +126,7 @@ def edit_recipe(recipe):
     else:
         print("recipe not found")
         main_menu()
+        return 
 
     part = input(
     """Enter what part of the recipe to edit:
@@ -173,7 +177,11 @@ def edit_recipe(recipe):
 def edit_uploader(fetched, recipe, filename=None):
     dumped = json.dumps(fetched, indent=4)
     if filename:
-        os.rename(f"recipes\\{recipe}.txt", f"recipes\\{filename}.txt")
+        try:
+            os.rename(f"recipes\\{recipe}.txt", f"recipes\\{filename}.txt") 
+        except FileExistsError:
+            print("A recipe with that name already exists")
+            main_menu()
     
     with open(f"recipes\\{filename if filename else recipe}.txt", "w") as edit_recipe:
         edit_recipe.write(dumped)
@@ -197,8 +205,8 @@ def main_menu():
     * Welcome to Recipe Manager *
     *****************************
     """)
-
-    choice = int(input(
+    try:
+        choice = int(input(
     """What would you like to do? 
 
     1. Pick a recipe by name    
@@ -211,77 +219,74 @@ def main_menu():
 
     """))
 
-    if choice == 1:
-        all_recipes = get_all_recipes()
-        print("\n\n".join(all_recipes))
-        print("\n")
-        chosen_recipe = input("Enter the recipe name: ").strip().lower()
-        input_string = chosen_recipe.replace(" ", "_")
-        show_recipe(input_string)
-        exit()
-
-    elif choice ==2:
-        all_recipes= get_all_recipes()
-        search_string = input("Enter a term to search for: ").strip().lower()
-        while len(search_string) <3:
-            print("Enter at least 3 characters: ")
-            search_string = input("Enter a term to search for: ").strip().lower()
-
-        matches = list(filter(lambda e: search_string in e, all_recipes))
-        
-        if len(matches) ==0:
-            print("No matches found", "\n")
+        if choice == 1:
+            all_recipes = get_all_recipes()
+            print("\n\n".join(all_recipes))
+            print("\n")
+            chosen_recipe = input("Enter the recipe name: ").strip().lower()
+            input_string = chosen_recipe.replace(" ", "_")
+            show_recipe(input_string)
             exit()
-        else:
-            print("Found matching recipes:", "\n")
+
+        elif choice ==2:
+            all_recipes= get_all_recipes()
+            search_string = input("Enter a term to search for: ").strip().lower()
+            while len(search_string) <3:
+                print("Enter at least 3 characters: ")
+                search_string = input("Enter a term to search for: ").strip().lower()
+
+            matches = list(filter(lambda e: search_string in e, all_recipes))
+        
+            if len(matches) ==0:
+                print("No matches found", "\n")
+                exit()
+            else:
+                print("Found matching recipes:", "\n")
             for m in matches:
                 print(m)
+                exit()
+
+        elif choice ==3:
+            all_recipes = get_all_recipes()
+            print("\n\n".join(all_recipes))
+            recipe = input("Choose a recipe to edit: ") 
+            input_string = recipe.replace(" ", "_")       
+            show_recipe(input_string)
+
+            edit_recipe(input_string)
             exit()
 
-    elif choice ==3:
-        all_recipes = get_all_recipes()
-        print("\n\n".join(all_recipes))
-        recipe = input("Choose a recipe to edit: ") 
-        input_string = recipe.replace(" ", "_")       
-        show_recipe(input_string)
-
-        edit_recipe(input_string)
-        exit()
-
-    elif choice ==4:
-        print(
+        elif choice ==4:
+            print(
     """
     All recipes 
     """)
-        all_recipes = get_all_recipes()
-        print("\n\n".join(all_recipes),"\n")
-        exit()
-
-    elif choice ==5:
-        create_recipe()
-        main_menu()
-
-    elif choice ==6:
-        to_delete = input("Enter a recipe to delete: ").strip().lower()
-        to_delete = to_delete.replace(" ", "_")
-        confirm = input("Are you sure? y/n ").strip().lower()
-        if confirm == "y":
-            delete_recipe(to_delete)
+            all_recipes = get_all_recipes()
+            print("\n\n".join(all_recipes),"\n")
             exit()
-        else:
+
+        elif choice ==5:
+            create_recipe()
             main_menu()
 
-    elif choice ==7:
-        print("Goodbye!")
-        os._exit(1)
+        elif choice ==6:
+            to_delete = input("Enter a recipe to delete: ").strip().lower()
+            to_delete = to_delete.replace(" ", "_")
+            confirm = input("Are you sure? y/n ").strip().lower()
+            if confirm == "y":
+                delete_recipe(to_delete)
+                exit()
+            else:
+                main_menu()
+
+        elif choice ==7:
+            print("Goodbye!")
+            os._exit(1)
+    except ValueError:
+        print("Please enter a number between 1 and 7")
+        main_menu() 
 
 # ensures main menu function loads on process start
 
 if __name__== "__main__":
     main_menu()
-
-
-
-        
-
-
