@@ -1,6 +1,6 @@
 {
-    "name": "ratatoiulle",
-    "type": "Vegetarian",
+    "name": "ratatouille",
+    "type": "main",
     "style": "French",
     "ingredients": [
         {

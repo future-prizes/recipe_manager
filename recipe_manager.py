@@ -2,6 +2,8 @@ from recipe import Recipe
 import json
 import os
 
+os.makedirs("recipes", exist_ok=True)
+
 # show a single recipe #
 def show_recipe(recipe):
     if os.path.exists(f"recipes\\{recipe}.txt"):

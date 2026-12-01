@@ -1,6 +1,6 @@
 {
-    "name": "brown bread",
-    "type": "Main",
+    "name": "thai green curry",
+    "type": "main",
     "style": "Thai",
     "ingredients": [
         {
@@ -64,5 +64,5 @@
         "Stir through the thai basil just before serving.",
         "Serve with jasmine rice."
     ],
-    "rating": "4"
+    "rating": "3"
 }

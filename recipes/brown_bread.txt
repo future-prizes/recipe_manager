@@ -1,6 +1,6 @@
 {
     "name": "brown bread",
-    "type": "Bakery",
+    "type": "bakery",
     "style": "British",
     "ingredients": [
         {
